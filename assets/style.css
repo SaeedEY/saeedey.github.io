@@ -1,0 +1,90 @@
+:root{
+  --bg:#f4f5f7; --paper:#fff; --ink:#16181d; --muted:#5d6471; --navy:#16355d; --rule:#d5d9e0;
+  --cv-ink:#000; --cv-rule:#000; --cv-navy:#16355d;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1014; --paper:#171b22; --ink:#e9e7e2; --muted:#9aa2b1; --navy:#9dbbe8; --rule:#2c3340;
+        --cv-ink:#e9e7e2; --cv-rule:#5b6372; --cv-navy:#9dbbe8}
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg); color:var(--ink); font:18px/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+a{color:var(--navy)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--navy); outline-offset:2px}
+
+/* site chrome */
+.top{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; max-width:42rem; margin:0 auto; padding:1.2rem 1rem}
+.brand{font-weight:700; text-decoration:none; color:var(--ink)}
+nav a{margin-left:1.2rem; text-decoration:none; color:var(--muted); border-bottom:2px solid transparent}
+nav a[aria-current]{color:var(--navy); border-bottom-color:var(--navy)}
+main{padding:0 1rem 3rem}
+footer{max-width:42rem; margin:0 auto; padding:1rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--rule)}
+button{font:inherit; font-size:.9rem; padding:.35rem .9rem; border:1px solid var(--navy); background:transparent; color:var(--navy); border-radius:4px; cursor:pointer}
+button:hover{background:var(--navy); color:var(--paper)}
+
+/* blog */
+#home,#post{max-width:42rem; margin:0 auto}
+#home h1,#post h1{font-size:2.3rem; line-height:1.12; color:var(--navy); margin:2rem 0 .4rem}
+.lead{font-size:1.25rem; color:var(--muted); margin:0 0 1.4rem}
+#home h2,#post h2,#post h3{line-height:1.25; margin:2rem 0 .5rem}
+.posts{list-style:none; padding:0; margin:0}
+.posts li{padding:1rem 0; border-top:1px solid var(--rule)}
+.posts time,.meta{display:block; color:var(--muted); font-size:.85rem}
+.posts a{font-size:1.2rem; font-weight:700}
+.posts p{margin:.2rem 0 0; color:var(--muted)}
+blockquote{margin:1rem 0; padding-left:1rem; border-left:3px solid var(--navy); color:var(--muted)}
+code{background:var(--rule); padding:0 .25em; border-radius:3px}
+
+/* access dialog */
+dialog{border:1px solid var(--rule); border-radius:8px; background:var(--paper); color:var(--ink); padding:1.2rem; width:min(24rem,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:block; font-size:.9rem; margin-bottom:.3rem}
+dialog input{width:100%; font:inherit; padding:.45rem; border:1px solid var(--muted); border-radius:4px; background:var(--bg); color:var(--ink)}
+.bar{display:flex; gap:.6rem; justify-content:center; margin:0 auto 1rem}
+dialog .bar{margin:1rem 0 0}
+#cv-status{text-align:center; color:var(--muted); font-size:.9rem; margin:0 0 .8rem}
+
+/* CV template: one set of page metrics (US Letter, 10pt, 0.5in sides) shared by screen and print.
+   Every size is in em, so the sheet scales as a whole and wraps exactly like the printed page. */
+#cv{container-type:inline-size}
+.sheet{--cv-ink:#000; font-family:"Times New Roman",Times,"Liberation Serif",serif; color:var(--cv-ink); background:var(--paper);
+  font-size:min(10pt,calc(100cqw / 61.2)); line-height:1.1;
+  width:100%; max-width:61.2em; min-height:79.2em; margin:0 auto; padding:3.024em 3.6em; box-shadow:0 1px 8px rgba(0,0,0,.18)}
+@media (prefers-color-scheme:dark){.sheet{--cv-ink:#e9e7e2}}
+.sheet header{text-align:center}
+.sheet h1{margin:0; font-size:2.4em; line-height:1.1; color:var(--cv-navy); font-weight:700}
+.sheet .sub{margin:0 0 .1em; font-size:1.1em; font-weight:700; text-transform:uppercase}
+.sheet .contact{margin:0 0 .2em; font-size:.9em}
+.sheet .for{margin:.2em 0 0; font-size:.9em; font-style:italic}
+.sheet h2{margin:.3em 0 .1em; padding-bottom:1px; font-size:1.15em; line-height:1.2; font-weight:700; text-transform:uppercase; border-bottom:.5pt solid var(--cv-rule); break-after:avoid}
+.sheet p{margin:0}
+.sheet em{font-style:italic}
+.sheet sup{font-size:.7em; line-height:0}
+.sheet .row{display:grid; grid-template-columns:9.2em 1fr; margin-top:.15em}
+.sheet h2 + .row{margin-top:.2em}
+.sheet .d{white-space:nowrap}
+.sheet ul{margin:0; padding-left:1.1em}
+.sheet li{padding-left:.1em}
+.sheet .refs{display:grid; grid-template-columns:26.64em 1fr; margin-top:.2em}
+
+/* narrow screens: readable stacked layout instead of a shrunken page */
+@media (max-width:640px){
+  body{font-size:16px}
+  .sheet{font-size:15px; line-height:1.3; min-height:0; padding:20px 16px; box-shadow:none}
+  .sheet .row{grid-template-columns:1fr; margin-top:.5em}
+  .sheet .d{font-weight:700}
+  .sheet .refs{grid-template-columns:1fr; row-gap:.6em}
+}
+
+@page{size:Letter; margin:.42in .5in}
+@media print{
+  :root{--bg:#fff; --paper:#fff; --cv-rule:#000; --cv-navy:#16355d; padding:0}
+  html,body{background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .top,footer,.bar,#home,#post,#cv-status,dialog{display:none!important}
+  main{padding:0}
+  .sheet{--cv-ink:#000; font-size:10pt; max-width:none; min-height:0; margin:0; padding:0; box-shadow:none; break-inside:avoid}
+}

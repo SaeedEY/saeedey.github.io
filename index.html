@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Your Name</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/vault.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" id="brand" href="#/">Your Name</a>
+  <nav>
+    <a href="#/" data-nav="home">Blog</a>
+    <a href="#/cv" data-nav="cv">CV</a>
+  </nav>
+</header>
+
+<main>
+  <noscript><p>This site needs JavaScript to show its content.</p></noscript>
+
+  <section id="home" hidden>
+    <h1 id="name"></h1>
+    <p class="lead" id="headline"></p>
+    <div id="about"></div>
+    <h2>Writing</h2>
+    <ul class="posts" id="posts"></ul>
+  </section>
+
+  <article id="post" hidden></article>
+
+  <section id="cv" hidden>
+    <p id="cv-status" role="status"></p>
+    <div class="bar">
+      <button type="button" id="unlock-btn">Enter access key</button>
+      <button type="button" id="print-btn">Print</button>
+    </div>
+    <article class="sheet" id="cv-sheet"></article>
+  </section>
+</main>
+
+<footer><p id="foot"></p></footer>
+
+<dialog id="unlock">
+  <form id="unlock-form" method="dialog">
+    <label for="key">Access key</label>
+    <input id="key" name="k" type="text" autocomplete="off" spellcheck="false" required>
+    <div class="bar">
+      <button type="submit">Unlock</button>
+      <button type="button" id="unlock-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

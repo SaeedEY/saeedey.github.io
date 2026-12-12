@@ -1,0 +1,27 @@
+{
+  "name": "Saeed Isaac",
+  "headline": "Student in Germany, writing about studying, languages and ideas.",
+  "about": [
+    "Hi, I’m a student living in Germany. I write here about what I’m learning, mostly about studying and improving my German and English.",
+    "This text is a placeholder: edit **data/site.json** to change it. My CV is in the menu."
+  ],
+  "links": [{ "label": "GitHub", "url": "https://github.com/SaeedEY" }],
+  "footer": "© Your Name. Built with plain HTML, CSS and JavaScript.",
+  "posts": [
+    { "slug": "into", "title": "Hello, world", "date": "2026-12-12", "summary": "Why I started this blog and what to expect." },
+    { "slug": "a2z", "title": "From B1 to C1: what actually helps", "date": "2026-12-10", "summary": "Notes on practising a language every day." }
+  ],
+  "publicCv": {
+    "title": "ACADEMIC CV",
+    "tagline": "Example by Resume Genius",
+    "contact": "your.email@email.com",
+    "sections": [
+      { "title": "Personal Profile", "text": "MBA graduate with expertise in Finance, interested in postgraduate research on new business startups and investor risk assessments." },
+      { "title": "Education", "rows": [
+        { "date": "08/20XX–05/20XX", "lines": ["*University of Pennsylvania: Wharton School of Business*", "MBA"] },
+        { "date": "08/20XX–05/20XX", "lines": ["*Temple University*", "BBA"] }
+      ] },
+      { "title": "Language & Additional Skills", "text": "French - Limited Business Proficiency" }
+    ]
+  }
+}
