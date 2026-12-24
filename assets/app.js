@@ -25,7 +25,9 @@
     (r.lines || []).map((l) => `<p>${fmt(l)}</p>`).join('') +
     (r.bullets?.length ? `<ul>${r.bullets.map((b) => `<li>${fmt(b)}</li>`).join('')}</ul>` : '') + '</div></div>';
   const section = (s) => `<section><h2>${fmt(s.title)}</h2>` + (s.text ? `<p>${fmt(s.text)}</p>` : '') +
-    (s.rows || []).map(row).join('') +
+    (/^technical skills$/i.test(s.title.trim()) && s.rows?.length
+      ? `<div class="skill-grid">${s.rows.map(row).join('')}</div>`
+      : (s.rows || []).map(row).join('')) +
     (s.cols ? `<div class="refs">${s.cols.map((c) => `<p>${c.map(fmt).join('<br>')}</p>`).join('')}</div>` : '') + '</section>';
   // Sort a copy of the current visitor's sections. Never merge CV variants.
   const profile = /profile|summary|objective/i;

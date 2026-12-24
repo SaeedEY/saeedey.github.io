@@ -183,6 +183,18 @@ nav {display:flex; flex-shrink:0}
   .sheet .contact a {text-decoration:none}
 }
 
+.sheet .skill-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.55em 1.5em;
+}
+.sheet .skill-grid > .row {display:block}
+.sheet .skill-grid > .row + .row {margin-top:0}
+.sheet .skill-grid .d:empty {display:none}
+@media screen and (max-width:650px) {
+  .sheet .skill-grid {grid-template-columns:1fr}
+}
+
 .sheet header:has(.cv-qr) {
   --qr-size:54px;
   position:relative;
