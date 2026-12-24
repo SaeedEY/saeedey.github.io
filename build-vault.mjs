@@ -1,9 +1,8 @@
-// Usage: node build-vault.mjs [private/cv-source.json]   (SITE_URL=https://you.github.io/repo for printed links)
+// Usage: node build-vault.mjs [private/cv-source.json]
 import { readFileSync, writeFileSync } from 'node:fs';
 import './assets/vault.js';
 
 const file = process.argv[2] || 'private/cv-source.json';
-const base = process.env.SITE_URL || 'https://YOUR-NAME.github.io/YOUR-REPO';
 const src = JSON.parse(readFileSync(file, 'utf8'));
 let newTokens = false;
 
@@ -19,10 +18,11 @@ const items = src.variants.map((v) => {
       return o;
     })
     .filter((s) => !(s.rows && !s.rows.length));
-  return { token: v.token, data: { ...src.master, for: v.for || '', sections } };
+  const data = { ...src.master, for: v.for || '', sections };
+  if (['research', 'job'].includes(v.layout)) data.layout = v.layout;
+  return { token: v.token, data };
 });
 
 writeFileSync('data/vault.json', JSON.stringify(await Vault.build(items)));
 if (newTokens) writeFileSync(file, JSON.stringify(src, null, 2));
 console.log(`vault.json written (${items.length} variants + decoys)\n`);
-src.variants.forEach((v) => console.log(`${v.label}\n  ${base}/#/cv/${v.token}\n`));

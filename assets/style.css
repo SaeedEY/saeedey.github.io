@@ -48,43 +48,162 @@ dialog input{width:100%; font:inherit; padding:.45rem; border:1px solid var(--mu
 dialog .bar{margin:1rem 0 0}
 #cv-status{text-align:center; color:var(--muted); font-size:.9rem; margin:0 0 .8rem}
 
-/* CV template: one set of page metrics (US Letter, 10pt, 0.5in sides) shared by screen and print.
-   Every size is in em, so the sheet scales as a whole and wraps exactly like the printed page. */
-#cv{container-type:inline-size}
-.sheet{--cv-ink:#000; font-family:"Times New Roman",Times,"Liberation Serif",serif; color:var(--cv-ink); background:var(--paper);
-  font-size:min(10pt,calc(100cqw / 61.2)); line-height:1.1;
-  width:100%; max-width:61.2em; min-height:79.2em; margin:0 auto; padding:3.024em 3.6em; box-shadow:0 1px 8px rgba(0,0,0,.18)}
-@media (prefers-color-scheme:dark){.sheet{--cv-ink:#e9e7e2}}
-.sheet header{text-align:center}
-.sheet h1{margin:0; font-size:2.4em; line-height:1.1; color:var(--cv-navy); font-weight:700}
-.sheet .sub{margin:0 0 .1em; font-size:1.1em; font-weight:700; text-transform:uppercase}
-.sheet .contact{margin:0 0 .2em; font-size:.9em}
-.sheet .for{margin:.2em 0 0; font-size:.9em; font-style:italic}
-.sheet h2{margin:.3em 0 .1em; padding-bottom:1px; font-size:1.15em; line-height:1.2; font-weight:700; text-transform:uppercase; border-bottom:.5pt solid var(--cv-rule); break-after:avoid}
-.sheet p{margin:0}
-.sheet em{font-style:italic}
-.sheet sup{font-size:.7em; line-height:0}
-.sheet .row{display:grid; grid-template-columns:9.2em 1fr; margin-top:.15em}
-.sheet h2 + .row{margin-top:.2em}
-.sheet .d{white-space:nowrap}
-.sheet ul{margin:0; padding-left:1.1em}
-.sheet li{padding-left:.1em}
-.sheet .refs{display:grid; grid-template-columns:26.64em 1fr; margin-top:.2em}
+/* CV route. Keep blog typography independent. */
+:root {
+  --cv-serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+  --cv-sans: "Helvetica Neue", Arial, sans-serif;
+}
+body:has(#cv:not([hidden])) :is(.top,footer) {
+  max-width:calc(210mm + 2rem);
+  font: 500 14px/1.5 var(--cv-sans);
+}
+.top .brand {font: bold 1.24rem/1.2 var(--cv-serif)}
+nav {display:flex; flex-shrink:0}
+#cv {max-width:210mm; margin:auto}
+#cv-status, #unlock, #cv button {font: 14px/1.45 var(--cv-sans)}
+#cv-status {margin-bottom:.65rem}
+#cv-status:empty, .sheet :is(.sub,.contact,.for):empty {display:none}
+#cv .bar {margin-bottom:1.35rem}
+#cv button, #unlock button {min-height:40px; border-radius:6px; padding:.45rem 1rem; font-weight:600}
+#print-btn, #unlock button[type=submit] {background:var(--navy);color:var(--paper)}
+#print-btn:hover, #unlock button[type=submit]:hover {background:var(--ink)}
+#unlock {padding:1.5rem}
+#unlock input {padding:.7rem}
+#unlock::backdrop {background:rgb(10 27 44 / .48)}
 
-/* narrow screens: readable stacked layout instead of a shrunken page */
-@media (max-width:640px){
-  body{font-size:16px}
-  .sheet{font-size:15px; line-height:1.3; min-height:0; padding:20px 16px; box-shadow:none}
-  .sheet .row{grid-template-columns:1fr; margin-top:.5em}
-  .sheet .d{font-weight:700}
-  .sheet .refs{grid-template-columns:1fr; row-gap:.6em}
+/* Document palette is independent of the site's dark theme. */
+.sheet {
+  --heading:#173451;
+  --accent:#256560;
+  --secondary:#485c6b;
+  --line:#b8c9cd;
+  background:#fff;
+  color:#202d38;
+  font: 16px/1.45 var(--cv-serif);
+  margin:auto;
+  padding:clamp(24px,6vw,58px) clamp(20px,6vw,60px);
+  min-height:297mm;
+  box-shadow:0 1px 3px #14293817,0 12px 38px #1429380c;
+  overflow-wrap:anywhere;
+}
+.sheet p, .sheet h1, .sheet h2 {margin:0}
+.sheet header {border-bottom:2px solid var(--heading); padding-bottom:1em}
+.sheet h1 {
+  font:700 .72em/1.35 var(--cv-sans);
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+.sheet .sub, .sheet header:has(.sub:empty) h1 {
+  font:normal 2.68em/1.12 var(--cv-serif);
+  text-transform:none;
+  letter-spacing:-.025em;
+  color:var(--heading);
+  margin:.12em 0 .2em;
+}
+.sheet .contact {font:.85em/1.55 var(--cv-sans); color:var(--secondary)}
+.sheet .for {font-style:italic; margin-top:.4em}
+.sheet section {margin-top:1.3em}
+.sheet h2 {
+  display:flex;
+  align-items:center;
+  gap:1em;
+  color:var(--accent);
+  font:700 .81em/1.4 var(--cv-sans);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:.62em;
+}
+.sheet h2::after {content:"";flex:1; border-top:1px solid var(--line)}
+.sheet .row {display:grid; grid-template-columns:9.2em minmax(0,1fr); gap:1em; align-items:baseline}
+.sheet .row + .row, .sheet section > p + .row {margin-top:.8em}
+.sheet .d {
+  font: .81em/1.45 var(--cv-sans);
+  font-variant-numeric:tabular-nums;
+  color:var(--secondary);
+}
+.sheet .row p:first-child {color:var(--heading);font-weight:bold}
+.sheet .row p + p {margin-top:.12em}
+.sheet ul {padding-left:1.15em;margin:.2em 0 0}
+.sheet li + li {margin-top:.14em}
+.sheet li::marker {color:var(--accent)}
+.sheet sup {font-size:.72em; line-height:0}
+.sheet .refs {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em}
+.sheet .refs p::first-line {font-weight:bold;color:var(--heading)}
+@media screen and (max-width:650px) {
+  body {font-size:16px}
+  body:has(#cv:not([hidden])) main {padding-inline:0}
+  #cv-status {padding-inline:1rem}
+  .sheet {min-height:0;box-shadow:none}
+  .sheet .sub {font-size:2.1em}
+  .sheet .row, .sheet .refs {grid-template-columns:1fr;gap:.18em}
+  .sheet .refs {gap:.8em}
+  .sheet .d:empty {display:none}
+  .sheet .row + .row {margin-top:1em}
+}
+@page {size:A4; margin:16mm 17mm}
+@media print {
+  :root,body,main {padding:0; margin:0; background:white}
+  .top,footer,.bar,#home,#post,#cv-status,dialog {display:none!important}
+  #cv {max-width:none}
+  .sheet {font-size:11pt; line-height:1.32; min-height:0; padding:0; box-shadow:none}
+  .sheet section {margin-top:1em}
+  .sheet .row + .row {margin-top:.6em}
+  .sheet :is(header,h2,.row p:first-child) {break-after:avoid}
+  .sheet :is(.row,.refs,li) {break-inside:avoid}
+  .sheet p {orphans:3; widows:3}
 }
 
-@page{size:Letter; margin:.42in .5in}
-@media print{
-  :root{--bg:#fff; --paper:#fff; --cv-rule:#000; --cv-navy:#16355d; padding:0}
-  html,body{background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact}
-  .top,footer,.bar,#home,#post,#cv-status,dialog{display:none!important}
-  main{padding:0}
-  .sheet{--cv-ink:#000; font-size:10pt; max-width:none; min-height:0; margin:0; padding:0; box-shadow:none; break-inside:avoid}
+/* Application controls and compact professional layout */
+#cv .bar {flex-wrap:wrap; align-items:center}
+#cv-status {font-size:13px}
+#cv .bar label {font:600 14px var(--cv-sans)}
+#layout {font:inherit; border:1px solid var(--rule); border-radius:6px; background:var(--paper); color:var(--ink); padding:0 .6rem; height:40px; margin-left:.3rem}
+#sample {font:14px/1.5 var(--cv-sans);text-align:center; background:#fff3d9; color:#684701; padding:.7rem}
+.sheet .contact span {display:inline-block;max-width:100%}
+.sheet .contact span + span::before {content:"·";padding:0 .6em;color:var(--accent)}
+.sheet .contact a {color:inherit;text-underline-offset:.2em}
+.sheet.job {--accent:#254961;font-family:var(--cv-sans);line-height:1.26}
+.sheet.job .sub {font-family:inherit;font-weight:700;font-size:2.05em}
+.sheet.job header {padding-bottom:.55em}
+.sheet.job section {margin-top:.7em}
+.sheet.job ul {margin-top:.1em}
+.sheet.job li + li, .sheet.job .row p + p {margin-top:.06em}
+.sheet.job .row {display:flex;flex-direction:column;align-items:stretch;gap:.06em}
+.sheet.job .row + .row, .sheet.job section > p + .row {margin-top:.45em}
+.sheet.job .d {font-weight:600}
+.sheet.job .d:empty {display:none}
+.sheet.job em {font-style:normal}
+.sheet.job h2 {margin-bottom:.25em}
+@media print {
+  #sample {display:none}
+  .sheet.job {font-size:10pt}
+  .sheet.job .d:not(:empty) {float:right; max-width:35%; margin-left:1em; text-align:right}
+  .sheet.job .row {display:flow-root}
+  .sheet .contact a {text-decoration:none}
+}
+
+.sheet header:has(.cv-qr) {
+  --qr-size:54px;
+  position:relative;
+  display:flow-root;
+  break-inside:avoid;
+}
+.sheet .qr-guide {
+  float:right; margin:0 0 0 10px;
+  text-align:center; font:10px/1.2 var(--cv-sans);
+  color:var(--secondary);
+}
+.sheet .cv-qr {
+  display:block; margin:auto;
+  width:var(--qr-size); height:var(--qr-size);
+  shape-rendering:crispEdges;
+}
+.sheet header :is(.contact,.for) {clear:right}
+@media screen and (max-width:500px) {
+  .sheet header:has(.cv-qr) {--qr-size:44px}
+}
+@media print {
+  .sheet header:has(.cv-qr) {--qr-size:14mm}
+  .sheet .qr-guide {font-size:7pt}
 }

@@ -1,27 +1,51 @@
 {
-  "name": "Saeed Isaac",
-  "headline": "Student in Germany, writing about studying, languages and ideas.",
+  "name": "Engineering Notes",
+  "headline": "Site reliability and applied AI",
   "about": [
-    "Hi, I’m a student living in Germany. I write here about what I’m learning, mostly about studying and improving my German and English.",
-    "This text is a placeholder: edit **data/site.json** to change it. My CV is in the menu."
+    "My work combines software development, infrastructure automation and production support. I am now studying computer science with a focus on artificial intelligence.",
+    "I am interested in how computer vision can make everyday software easier to use, and how engineering teams can build reliable systems for data and AI applications."
   ],
-  "links": [{ "label": "GitHub", "url": "https://github.com/SaeedEY" }],
-  "footer": "© Your Name. Built with plain HTML, CSS and JavaScript.",
+  "links": [],
+  "footer": "Engineering Notes",
   "posts": [
-    { "slug": "into", "title": "Hello, world", "date": "2026-12-12", "summary": "Why I started this blog and what to expect." },
-    { "slug": "a2z", "title": "From B1 to C1: what actually helps", "date": "2026-12-10", "summary": "Notes on practising a language every day." }
+    {
+      "slug": "eye-tracking",
+      "title": "When should a browser zoom?",
+      "summary": "A hands-free browser project and a proposed test for distinguishing deliberate commands from everyday eye movements.",
+      "date": "2026-12-24"
+    },
+    {
+      "slug": "incident-reports",
+      "title": "What belongs in a bug report after an incident?",
+      "summary": "How to preserve useful evidence for developers when a service is already back online.",
+      "date": "2026-12-24"
+    }
   ],
   "publicCv": {
     "title": "ACADEMIC CV",
-    "tagline": "Example by Resume Genius",
-    "contact": "your.email@email.com",
+    "tagline": "Software Engineering & Applied AI",
+    "contact": "",
     "sections": [
-      { "title": "Personal Profile", "text": "MBA graduate with expertise in Finance, interested in postgraduate research on new business startups and investor risk assessments." },
-      { "title": "Education", "rows": [
-        { "date": "08/20XX–05/20XX", "lines": ["*University of Pennsylvania: Wharton School of Business*", "MBA"] },
-        { "date": "08/20XX–05/20XX", "lines": ["*Temple University*", "BBA"] }
-      ] },
-      { "title": "Language & Additional Skills", "text": "French - Limited Business Proficiency" }
+      {
+        "title": "Personal Profile",
+        "text": "My work combines software development, infrastructure automation and production support. I am now studying computer science with a focus on artificial intelligence."
+      },
+      {
+        "title": "Education",
+        "text": "Master’s studies in computer science, in progress. Bachelor’s degree in computer engineering."
+      },
+      {
+        "title": "Professional Experience",
+        "text": "Over three years in production support and site reliability, including database migrations, deployment automation and backend development."
+      },
+      {
+        "title": "Academic Projects",
+        "text": "Real-time eye tracking for hands-free browser control using Python and OpenCV."
+      },
+      {
+        "title": "Technical Skills",
+        "text": "Python, Bash, SQL, PHP, Linux, PostgreSQL, Docker, Ansible and GitLab CI/CD."
+      }
     ]
   }
 }

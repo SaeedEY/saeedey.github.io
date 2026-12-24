@@ -7,6 +7,7 @@
 <title>Your Name</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/vault.js" defer></script>
+<script src="assets/qr.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body>
@@ -33,9 +34,11 @@
 
   <section id="cv" hidden>
     <p id="cv-status" role="status"></p>
+    <p id="sample" hidden>Sample CV detected. Replace the example details before submitting.</p>
     <div class="bar">
+      <label id="layout-control" hidden>Application <select id="layout"><option value="research">Research</option><option value="job">Job</option></select></label>
       <button type="button" id="unlock-btn">Enter access key</button>
-      <button type="button" id="print-btn">Print</button>
+      <button type="button" id="print-btn">Print / Save PDF</button>
     </div>
     <article class="sheet" id="cv-sheet"></article>
   </section>
@@ -46,7 +49,7 @@
 <dialog id="unlock">
   <form id="unlock-form" method="dialog">
     <label for="key">Access key</label>
-    <input id="key" name="k" type="text" autocomplete="off" spellcheck="false" required>
+    <input id="key" name="k" type="password" autocomplete="off" spellcheck="false" required>
     <div class="bar">
       <button type="submit">Unlock</button>
       <button type="button" id="unlock-cancel">Cancel</button>
