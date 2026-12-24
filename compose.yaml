@@ -1,0 +1,46 @@
+services:
+  preview:
+    build:
+      context: .
+      target: preview
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./index.html:/app/index.html:ro
+      - ./assets:/app/assets:ro
+      - ./data:/app/data:ro
+      - ./posts:/app/posts:ro
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  bot:
+    build:
+      context: .
+      target: bot
+    environment:
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:-}
+      ALLOWED_USER_ID: ${ALLOWED_USER_ID:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_REPO: ${GITHUB_REPO:-}
+      GITHUB_BRANCH: ${GITHUB_BRANCH:-master}
+      SITE_URL: ${SITE_URL:-}
+    shm_size: 256mb
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+    volumes:
+      - ./assets:/app/assets:ro
+      - ./index.html:/app/index.html:ro
+      - type: bind
+        source: ./telegram-bot.py
+        target: /app/telegram-bot.py
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    restart: "on-failure:3"
+    init: true
